@@ -430,7 +430,7 @@ th {
 .tip,
 .done {
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 92px minmax(0, 1fr);
   gap: 0.75rem;
   align-items: center;
   margin-top: 1rem;
@@ -457,6 +457,7 @@ th {
   margin: 1rem 0 0;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 
@@ -664,4 +665,12 @@ footer {
   .pillars {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* mobile: quebra URLs e codigo inline longos */
+p a,
+li a,
+p code,
+li code {
+  overflow-wrap: anywhere;
 }
