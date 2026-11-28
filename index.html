@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>De objetivos a resultados com Devin Bots</title>
+    <meta
+      name="description"
+      content="Guia do participante do workshop De objetivos a resultados com Devin Bots, Devin Meetup Rio, 28/11/2026."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem("devin-guia-tema");
+        } catch (err) {
+          theme = null;
+        }
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <div class="sticky-stack">
+      <div class="topbar">
+        <a class="brand" href="#inicio">
+          <img class="logo-on-light" src="assets/logos/avatar-on-light.svg" alt="Devin" />
+          <img class="logo-on-dark" src="assets/logos/avatar-on-dark.svg" alt="Devin" />
+          <span class="brand-name">Guia do workshop</span>
+        </a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">Tema escuro</button>
+      </div>
+      <nav class="toc" aria-label="Seções do guia">
+        <div class="toc-inner">
+          <a href="#inicio">Início</a>
+          <a href="#agenda">Agenda</a>
+          <a href="#ideia">Ideia</a>
+          <a href="#objetivo">Objetivo</a>
+          <a href="#pilares">Pilares</a>
+          <a href="#bot">Bot</a>
+          <a href="#caso">Padaria</a>
+          <a href="#pratica-1">Prática 1</a>
+          <a href="#cafe">Café</a>
+          <a href="#pratica-2">Prática 2</a>
+          <a href="#demo">Demo</a>
+          <a href="#escolher">Escolher</a>
+          <a href="#checklist">Checklist</a>
+          <a href="#links">Links</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wrap" id="conteudo">
+      <header class="hero" id="inicio">
+        <div>
+          <p class="eyebrow"><span class="sq" aria-hidden="true"></span> Devin Meetup Rio · 28/11/2026 · Ibmec Barra</p>
+          <h1>De objetivos a resultados com Devin Bots.</h1>
+          <p class="lead">Pare de pedir tarefas. Comece a delegar estados que alguém mantém por você.</p>
+          <p class="info">Sábado, 09:00 a 12:00 · Unidade Ibmec, Av. Armando Lombardi, 940, Barra da Tijuca · Com Emerson Delatorre</p>
+          <div class="actions">
+            <a class="cta" href="#pratica-1">Começar a Prática 1</a>
+            <a class="cta-ghost" href="#caso">Ver o caso de uso</a>
+          </div>
+        </div>
+        <div class="hero-art mascot-plate">
+          <picture>
+            <source srcset="assets/mascote/hero.webp" type="image/webp" />
+            <img src="assets/mascote/hero.png" alt="Lontra mascote acenando, com um notebook que mostra o símbolo do Devin." />
+          </picture>
+        </div>
+      </header>
+
+      <section id="agenda" aria-labelledby="titulo-agenda">
+        <h2 id="titulo-agenda">Agenda</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Horário</th>
+                <th scope="col">Bloco</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>09:00 a 09:25</td>
+                <td>Abertura: a virada de objetivo para resultado</td>
+              </tr>
+              <tr>
+                <td>09:25 a 10:15</td>
+                <td>Prática 1: transformando demandas em resultados</td>
+              </tr>
+              <tr>
+                <td>10:15 a 10:45</td>
+                <td>Café: qual resultado você delegaria primeiro?</td>
+              </tr>
+              <tr>
+                <td>10:45 a 11:35</td>
+                <td>Prática 2: piloto automático e autoverificação</td>
+              </tr>
+              <tr>
+                <td>11:35 a 12:00</td>
+                <td>Bots trabalhando juntos, dúvidas e fechamento</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Horários oficiais do workshop. Café das 10:15 às 10:45.</p>
+      </section>
+
+      <section id="ideia" aria-labelledby="titulo-ideia">
+        <h2 id="titulo-ideia">A ideia em uma frase</h2>
+        <div class="prose">
+          <p>
+            Inspirado na visão de Nader Dabit (Cognition) sobre o que vem depois do vibe coding: em vez de pedir tarefas pontuais, a gente passa a delegar resultados contínuos a Bots proativos, permanentes e que verificam o próprio trabalho.
+          </p>
+        </div>
+        <blockquote class="quote">
+          <p><strong>Done is a state.</strong> Pronto não é quando o PR entra. Pronto é um estado que alguém mantém.</p>
+        </blockquote>
+      </section>
+
+      <section id="objetivo" aria-labelledby="titulo-objetivo">
+        <h2 id="titulo-objetivo">Objetivo x resultado</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Pedir por objetivo (jeito tradicional)</th>
+                <th scope="col">Pedir por resultado (com Devin Bots)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Foco em uma entrega isolada</td>
+                <td>Foco em um estado contínuo e fácil de medir</td>
+              </tr>
+              <tr>
+                <td>Exemplo: "Melhore a velocidade desta tela"</td>
+                <td>Exemplo: "Mantenha a tela carregando em menos de 1 segundo"</td>
+              </tr>
+              <tr>
+                <td>Você confere a entrega e pede o próximo passo</td>
+                <td>O Bot age sozinho, testa o que fez e só chama você para aprovar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">
+          Exemplos do blog oficial do Devin: "Port this feature to Android" vira "Keep Android at parity with iOS"; "Fix the layout shift" vira "Keep the web app smooth as it changes".
+        </p>
+      </section>
+
+      <section id="pilares" aria-labelledby="titulo-pilares">
+        <h2 id="titulo-pilares">Os 3 pilares</h2>
+        <ol class="pillars">
+          <li>
+            <strong>1. Trabalho proativo</strong>
+            O Bot age sem você pedir, por agenda ou gatilho.
+          </li>
+          <li>
+            <strong>2. Atuação contínua</strong>
+            Ele não some depois do PR; continua dono do resultado.
+          </li>
+          <li>
+            <strong>3. Verificação automática</strong>
+            Ele prova com teste, script ou métrica que o resultado continua verdadeiro.
+          </li>
+        </ol>
+      </section>
+
+      <section id="bot" aria-labelledby="titulo-bot">
+        <h2 id="titulo-bot">O que é um Devin Bot</h2>
+        <div class="prose">
+          <p>Segundo a doc oficial:</p>
+          <ul>
+            <li>Um agente persistente com chat, memória e ferramentas próprias.</li>
+            <li>Planeja o trabalho, inicia sessões do Devin, cada uma com a própria máquina, e acompanha.</li>
+            <li>Pode agir por agenda ou gatilho (automações).</li>
+            <li>Junta o que precisa de você numa lista: Needs you (decisões, PRs pra revisar, pedidos de permissão, relatórios).</li>
+            <li>Tem acesso próprio (conexões e segredos) e é privado até você compartilhar.</li>
+            <li>
+              Disponível nos planos Max, Teams e Enterprise (devin.ai/pricing). Os cupons do evento liberam Devin Bots. Se por algum motivo você estiver no Free ou no Pro sem o cupom, faça as práticas pela ficha em papel e acompanhe a tela.
+            </li>
+          </ul>
+        </div>
+        <aside class="tip">
+          <div class="mascot-plate">
+            <picture>
+              <source srcset="assets/mascote/dica.webp" type="image/webp" />
+              <img src="assets/mascote/dica.png" alt="Lontra mascote com o dedo pra cima e uma lâmpada, numa caixa de dica." />
+            </picture>
+          </div>
+          <p>Dê ao Bot um resultado pra ser dono, não uma tarefa pra terminar. É assim que a própria doc do Devin explica.</p>
+        </aside>
+      </section>
+
+      <section id="caso" aria-labelledby="titulo-caso">
+        <h2 id="titulo-caso">O caso de uso: Padaria Arpoador</h2>
+        <div class="prose">
+          <p>
+            A Padaria Arpoador (fictícia) tem uma API de pedidos pequena: cardápio, cupom e taxa de entrega por bairro. Toda semana alguém quebra alguma coisa. Hoje a gente vai dar essa API pra dois Bots cuidarem.
+          </p>
+          <h3>Regras de negócio</h3>
+          <ul>
+            <li>Preço sempre em centavos.</li>
+            <li>Cupom desconta só os itens, nunca a taxa de entrega.</li>
+            <li>Rota nova exige documentação em docs/API.md.</li>
+          </ul>
+          <h3>Os 3 resultados e a prova de cada um</h3>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Resultado contínuo</th>
+                <th scope="col">Prova</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A main está sempre verde</td>
+                <td><code>npm run verify</code></td>
+              </tr>
+              <tr>
+                <td>O cardápio responde em menos de 1 segundo</td>
+                <td><code>npm run perf</code> (p95 abaixo de 1000 ms)</td>
+              </tr>
+              <tr>
+                <td>A documentação é fiel ao código</td>
+                <td><code>npm run docs:check</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <h3>Rodar no seu computador (Node 20 ou mais novo)</h3>
+        </div>
+        <p class="prose">Repositório público: <a href="https://github.com/fazedordecodigo/pedidos-arpoador">https://github.com/fazedordecodigo/pedidos-arpoador</a></p>
+        <div class="codeblock">
+          <button type="button" class="copy" data-copy-target="cmd-clone">Copiar</button>
+          <pre id="cmd-clone"><code>git clone https://github.com/fazedordecodigo/pedidos-arpoador.git
+cd pedidos-arpoador
+npm run verify</code></pre>
+        </div>
+        <p class="prose"><a class="download" href="assets/downloads/pedidos-arpoador.zip">Baixar o zip do exemplo</a>.</p>
+        <p class="prose">Saída esperada na main:</p>
+        <div class="codeblock">
+          <button type="button" class="copy" data-copy-target="saida-main">Copiar</button>
+          <pre id="saida-main"><code>ℹ pass 6
+ℹ fail 0
+p95 /cardapio: ~2 ms (limite 1000 ms, 50 requisições)
+OK: dentro do limite.
+OK: docs/API.md cobre todas as rotas.</code></pre>
+        </div>
+        <div class="prose">
+          <h3>Ver as falhas da demo</h3>
+        </div>
+        <div class="codeblock">
+          <button type="button" class="copy" data-copy-target="cmd-demo">Copiar</button>
+          <pre id="cmd-demo"><code>git checkout demo/regressao-cupom &amp;&amp; npm test        # 1 teste falha (cupom)
+git checkout demo/cardapio-lento &amp;&amp; npm run perf     # p95 ~1200 ms, FALHOU
+git checkout demo/rota-sem-doc &amp;&amp; npm run docs:check # falta GET /horario
+git checkout main</code></pre>
+        </div>
+        <div class="prose">
+          <h3>Os dois Bots</h3>
+          <ul>
+            <li><strong>Guardião:</strong> dono de "a main está sempre verde". Corrige e prova.</li>
+            <li><strong>Vigia:</strong> dono de "o cardápio responde em menos de 1 segundo e nenhuma regressão chega na main sem aviso". Acha a falha e aciona o Guardião.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="pratica-1" aria-labelledby="titulo-p1">
+        <p class="section-kicker">09:25 a 10:15</p>
+        <h2 id="titulo-p1">Prática 1. Transformando demandas em resultados</h2>
+        <ol class="steps">
+          <li class="step" id="p1-passo-1">
+            <p class="step-label">Passo 1</p>
+            <h3>A fórmula</h3>
+            <p>Resultado = estado que tem que ser verdade + métrica + como medir (de preferência um comando) + limite do que o Bot pode tocar.</p>
+            <p>Teste rápido: o Bot consegue saber sozinho, sem te perguntar, se deu certo? Se não, ainda é objetivo.</p>
+            <p>Exemplo resolvido:</p>
+            <ul>
+              <li>Antes: "Melhore a velocidade da tela de cardápio."</li>
+              <li>Depois: "Mantenha o p95 do GET /cardapio abaixo de 1 segundo, medido por <code>npm run perf</code> a cada PR e todo dia às 07:00. Pode mexer em src/cardapio.js e src/server.js. Não mexa em preço."</li>
+            </ul>
+          </li>
+          <li class="step" id="p1-passo-2">
+            <p class="step-label">Passo 2</p>
+            <h3>Dinâmica em mesa (12 min)</h3>
+            <p>Escolham 3 pedidos e reescrevam como resultado verificável. A sugestão de cada um fica fechada: abram depois de tentar.</p>
+            <ol class="exercises">
+              <li>
+                <p>"Corrige esse teste que está falhando."</p>
+                <details class="gabarito">
+                  <summary>Ver sugestões</summary>
+                  <p>A main fica sempre verde: <code>npm test</code> passa em todo commit; quando quebrar, o PR de correção sai com a saída do teste.</p>
+                </details>
+              </li>
+              <li>
+                <p>"Atualiza a documentação da API."</p>
+                <details class="gabarito">
+                  <summary>Ver sugestões</summary>
+                  <p>A documentação é fiel ao que está na main: toda rota do código aparece em docs/API.md (<code>npm run docs:check</code>).</p>
+                </details>
+              </li>
+              <li>
+                <p>"Sobe a versão das dependências."</p>
+                <details class="gabarito">
+                  <summary>Ver sugestões</summary>
+                  <p>Toda dependência fica na última versão estável com o CI verde.</p>
+                </details>
+              </li>
+              <li>
+                <p>"Melhora a acessibilidade da página de login."</p>
+                <details class="gabarito">
+                  <summary>Ver sugestões</summary>
+                  <p>Toda página fica WCAG AA (medido por uma ferramenta de auditoria no CI).</p>
+                </details>
+              </li>
+              <li>
+                <p>"Responde esse ticket de suporte do cliente."</p>
+                <details class="gabarito">
+                  <summary>Ver sugestões</summary>
+                  <p>Todo ticket causado por bug termina com uma correção publicada e uma resposta pro cliente.</p>
+                </details>
+              </li>
+              <li>
+                <p>"Traduz o app pra espanhol."</p>
+                <details class="gabarito">
+                  <summary>Ver sugestões</summary>
+                  <p>O app fica 100% traduzido em espanhol, em sincronia com toda mudança de texto em português.</p>
+                </details>
+              </li>
+              <li>
+                <p>"Arruma esse erro que apareceu no Sentry."</p>
+                <details class="gabarito">
+                  <summary>Ver sugestões</summary>
+                  <p>Todo erro novo em produção ganha uma correção de causa raiz e um teste de regressão.</p>
+                </details>
+              </li>
+              <li>
+                <p>"Escreve o guia de setup pra quem entra no time."</p>
+                <details class="gabarito">
+                  <summary>Ver sugestões</summary>
+                  <p>Quem entra no time vai de clone novo a app rodando com um comando só.</p>
+                </details>
+              </li>
+              <li>
+                <p>"Limpa o código morto."</p>
+                <details class="gabarito">
+                  <summary>Ver sugestões</summary>
+                  <p>Nenhuma feature flag, código morto ou endpoint sem uso sobrevive mais de 30 dias.</p>
+                </details>
+              </li>
+              <li>
+                <p>"Revisa esse PR antes de eu mergear."</p>
+                <details class="gabarito">
+                  <summary>Ver sugestões</summary>
+                  <p>Todo PR passa por revisão com checklist antes do merge e nenhum vai pra main com verificação vermelha.</p>
+                </details>
+              </li>
+            </ol>
+            <p>Depois, cada mesa reescreve um pedido de verdade de alguém da mesa.</p>
+          </li>
+          <li class="step" id="p1-passo-3">
+            <p class="step-label">Passo 3</p>
+            <h3>Criar o primeiro Bot (Guardião)</h3>
+            <ol>
+              <li>Na barra lateral do Devin, seção Bots, clique em Create new Bot.</li>
+              <li>Escolha Start from scratch (ou um template da Template library) e dê o nome Guardião.</li>
+              <li>Cole a mensagem de resultado.</li>
+            </ol>
+            <p><span class="badge">a confirmar</span> Nomes dos botões conforme a doc oficial em inglês; nome na interface em português: a confirmar.</p>
+            <div class="codeblock">
+              <button type="button" class="copy" data-copy-target="prompt-guardiao">Copiar</button>
+              <pre id="prompt-guardiao"><code>Você é dono da main do repositório pedidos-arpoador. Resultado: `npm run verify` sempre verde na main.
+Quando quebrar, descubra o commit que quebrou, abra uma sessão pra corrigir e abra um PR com a saída do `npm run verify`.
+Só me chame pra revisar PR ou quando a mudança mexer em preço, cupom ou taxa de entrega.</code></pre>
+            </div>
+          </li>
+          <li class="step" id="p1-passo-4">
+            <p class="step-label">Passo 4</p>
+            <h3>Ensinar as regras da casa (memória)</h3>
+            <div class="codeblock">
+              <button type="button" class="copy" data-copy-target="prompt-regras">Copiar</button>
+              <pre id="prompt-regras"><code>Lembre destas regras do projeto e siga sempre:
+1. Preço sempre em centavos (inteiro). Nunca float pra dinheiro.
+2. Cupom desconta só os itens, nunca a taxa de entrega.
+3. Rota nova em src/server.js exige atualizar docs/API.md no mesmo PR.
+4. Antes de abrir PR, siga a skill verificar-antes-do-pr.</code></pre>
+            </div>
+            <ul>
+              <li><strong>Instruções:</strong> o que você escreve; o Bot lê no início de toda sessão (página General das configurações).</li>
+              <li><strong>Memória:</strong> o que o Bot aprende e guarda sozinho; pra mudar, peça no chat ("esqueça X", "lembre que Y"). Aparece na página Memory.</li>
+              <li><strong>Skill:</strong> procedimento versionado no repo, em <code>.agents/skills/&lt;nome&gt;/SKILL.md</code>. O pedidos-arpoador já tem a verificar-antes-do-pr.</li>
+            </ul>
+            <aside class="tip">
+              <div class="mascot-plate">
+                <picture>
+                  <source srcset="assets/mascote/dica.webp" type="image/webp" />
+                  <img src="assets/mascote/dica.png" alt="Lontra mascote apontando uma dica sobre memória do Bot." />
+                </picture>
+              </div>
+              <p>Memória de Bot é compartilhada com todo mundo que usa o Bot. Nada de segredo ali: segredo vai em Secrets.</p>
+            </aside>
+          </li>
+          <li class="step" id="p1-passo-5">
+            <p class="step-label">Passo 5</p>
+            <h3>Ficha do Bot da sua mesa</h3>
+            <p>Preencham: nome, resultado (uma frase), prova, 3 regras da casa, quando ele age, o que vai pro Needs you, o que ele não pode acessar, limite de gasto.</p>
+          </li>
+        </ol>
+        <div class="done">
+          <div class="mascot-plate">
+            <picture>
+              <source srcset="assets/mascote/pratica-ok.webp" type="image/webp" />
+              <img src="assets/mascote/pratica-ok.png" alt="Lontra mascote comemorando, com um notebook que mostra um check verde." />
+            </picture>
+          </div>
+          <p>Vocês pararam de escrever tarefa e começaram a escrever contrato.</p>
+        </div>
+      </section>
+
+      <section id="cafe" aria-labelledby="titulo-cafe">
+        <p class="section-kicker">10:15 a 10:45</p>
+        <h2 id="titulo-cafe">Café</h2>
+        <p class="prose">Pergunta pro post-it: qual estado do seu projeto você queria que alguém mantivesse por você?</p>
+      </section>
+
+      <section id="pratica-2" aria-labelledby="titulo-p2">
+        <p class="section-kicker">10:45 a 11:35</p>
+        <h2 id="titulo-p2">Prática 2. Piloto automático e autoverificação</h2>
+        <ol class="steps">
+          <li class="step" id="p2-passo-1">
+            <p class="step-label">Passo 1</p>
+            <h3>Agenda</h3>
+            <div class="codeblock">
+              <button type="button" class="copy" data-copy-target="prompt-agenda">Copiar</button>
+              <pre id="prompt-agenda"><code>Todo dia às 07:00 (horário de Brasília), rode `npm run verify` na main do pedidos-arpoador e me mande um relatório de 3 linhas: o que passou, o que falhou e o que você já fez.</code></pre>
+            </div>
+            <p>O Bot cria a automação com gatilho Schedule e pode pedir sua aprovação. Ela aparece na página Automations do Bot, onde dá pra pausar, retomar ou remover.</p>
+          </li>
+          <li class="step" id="p2-passo-2">
+            <p class="step-label">Passo 2</p>
+            <h3>Gatilhos</h3>
+            <div class="codeblock">
+              <button type="button" class="copy" data-copy-target="prompt-ci">Copiar</button>
+              <pre id="prompt-ci"><code>Sempre que um check do CI falhar na main ou num PR do pedidos-arpoador, investigue, corrija e abra um PR com a prova. Não faça mais de 5 tentativas por hora.</code></pre>
+            </div>
+            <p>Gatilhos que a doc de Automations lista: Slack, Microsoft Teams, GitHub (issue, PR, check run do CI, push), GitLab, Linear, Jira, Pylon, PagerDuty, agenda (Schedule) e webhook.</p>
+            <p>Com Slack conectado:</p>
+            <div class="codeblock">
+              <button type="button" class="copy" data-copy-target="prompt-slack">Copiar</button>
+              <pre id="prompt-slack"><code>Quando alguém postar um bug no canal #pedidos-bugs, reproduza com um teste, corrija e responda na thread com o link do PR.</code></pre>
+            </div>
+          </li>
+          <li class="step" id="p2-passo-3">
+            <p class="step-label">Passo 3</p>
+            <h3>Critérios de autoteste</h3>
+            <ul>
+              <li>Existe um comando que diz passou ou falhou sozinho?</li>
+              <li>Ele roda no CI e na máquina do Bot, sem depender de você?</li>
+              <li>O Bot cola a saída no PR?</li>
+              <li>Está dito o que fazer quando a prova falha?</li>
+              <li>O procedimento está versionado (Skill ou script)?</li>
+            </ul>
+            <aside class="tip">
+              <div class="mascot-plate">
+                <picture>
+                  <source srcset="assets/mascote/dica.webp" type="image/webp" />
+                  <img src="assets/mascote/dica.png" alt="Lontra mascote numa dica sobre a prova que o Bot recebe." />
+                </picture>
+              </div>
+              <p>O Bot é tão bom quanto a prova que você deu pra ele. Sem comando de prova, ele te devolve opinião.</p>
+            </aside>
+          </li>
+          <li class="step" id="p2-passo-4">
+            <p class="step-label">Passo 4</p>
+            <h3>Needs you: você só aprova o que importa</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Item</th>
+                    <th scope="col">O que você faz</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Decision</td>
+                    <td>Escolhe uma opção (o Bot marca a que recomenda)</td>
+                  </tr>
+                  <tr>
+                    <td>Review PR / Merge PR</td>
+                    <td>Revisa ou faz merge</td>
+                  </tr>
+                  <tr>
+                    <td>Permission request</td>
+                    <td>Aprova ou recusa acesso novo, automação, host de rede ou aumento de limite</td>
+                  </tr>
+                  <tr>
+                    <td>Report / FYI</td>
+                    <td>Lê</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Check-in rápido:</p>
+            <div class="codeblock">
+              <button type="button" class="copy" data-copy-target="prompt-checkin">Copiar</button>
+              <pre id="prompt-checkin"><code>Tem alguma coisa esperando por mim?</code></pre>
+            </div>
+          </li>
+          <li class="step" id="p2-passo-5">
+            <p class="step-label">Passo 5</p>
+            <h3>Limites de acesso e orçamento por Bot</h3>
+            <ul>
+              <li><strong>Quem pode usar:</strong> Sharing, Who can use (Can use, Can configure, Can share).</li>
+              <li><strong>O que ele acessa:</strong> What it can access (Resources, Your Bots). Bot privado usa o que é seu sem perguntar; Bot compartilhado pede aprovação.</li>
+              <li><strong>Conexões e segredos próprios:</strong> página Connections.</li>
+              <li><strong>Orçamento:</strong> página Usage limits. Teams: On-demand cap em dólares. Enterprise: ACU limit ou spending limit (só trava com budgets e user limits ativos). Max: não tem limite separado por Bot.</li>
+            </ul>
+          </li>
+          <li class="step" id="p2-passo-6">
+            <p class="step-label">Passo 6</p>
+            <h3>Criar o Bot Vigia</h3>
+            <div class="codeblock">
+              <button type="button" class="copy" data-copy-target="prompt-vigia">Copiar</button>
+              <pre id="prompt-vigia"><code>Você é dono deste resultado: o p95 do GET /cardapio do pedidos-arpoador fica abaixo de 1 segundo (`npm run perf`) e nenhuma regressão de teste chega na main sem aviso.
+Quando achar uma falha, não corrija: mande mensagem pro Bot Guardião com o commit culpado, o critério que falhou e a saída do comando.</code></pre>
+            </div>
+            <p>Depois, no Vigia: What it can access, Your Bots, marque o Guardião. Isso deixa o Vigia ler e mandar mensagem pro Guardião.</p>
+          </li>
+        </ol>
+        <div class="done">
+          <div class="mascot-plate">
+            <picture>
+              <source srcset="assets/mascote/pratica-ok.webp" type="image/webp" />
+              <img src="assets/mascote/pratica-ok.png" alt="Lontra mascote comemorando o fim da prática 2." />
+            </picture>
+          </div>
+          <p>Autonomia com limite não é medo, é engenharia.</p>
+        </div>
+      </section>
+
+      <section id="demo" aria-labelledby="titulo-demo">
+        <p class="section-kicker">11:35</p>
+        <h2 id="titulo-demo">Demo: Bots em cadeia</h2>
+        <ol class="prose">
+          <li>Alguém abre o PR da "promo de fim de semana" (<code>demo/regressao-cupom</code>).</li>
+          <li>O CI falha no teste do cupom.</li>
+          <li>O Vigia percebe, acha o commit culpado e manda mensagem pro Guardião.</li>
+          <li>O Guardião abre uma sessão, corrige, roda <code>npm run verify</code> e abre o PR com a prova.</li>
+          <li>No Needs you aparece um item só: Review PR.</li>
+        </ol>
+        <p class="prose">Prompt pra acionar o Vigia na mão:</p>
+        <div class="codeblock">
+          <button type="button" class="copy" data-copy-target="prompt-demo">Copiar</button>
+          <pre id="prompt-demo"><code>Verifique o PR da promo de fim de semana no pedidos-arpoador. Se algum critério falhar, descubra o commit culpado e mande mensagem pro Bot Guardião com o commit, o teste que falhou e a saída do comando.</code></pre>
+        </div>
+        <div class="confirm">
+          <span class="badge">a confirmar</span>
+          <p>Tempo de cada etapa e se o Guardião reage sozinho à mensagem do Vigia: a confirmar.</p>
+        </div>
+      </section>
+
+      <section id="escolher" aria-labelledby="titulo-escolher">
+        <h2 id="titulo-escolher">Como escolher o primeiro resultado da sua equipe</h2>
+        <ol class="prose">
+          <li>Dói toda semana.</li>
+          <li>Dá pra medir com um comando.</li>
+          <li>Se o Bot errar, o estrago é pequeno.</li>
+          <li>Cabe em um repositório só.</li>
+        </ol>
+      </section>
+
+      <section id="checklist" aria-labelledby="titulo-checklist">
+        <h2 id="titulo-checklist">Checklist de verificação</h2>
+        <p class="note">As marcas ficam neste navegador.</p>
+        <div class="check-group">
+          <h3>O resultado</h3>
+          <ul class="checks">
+            <li><label><input type="checkbox" data-check="estado" /> <span>É estado contínuo ("mantenha", "sempre", "nenhum")?</span></label></li>
+            <li><label><input type="checkbox" data-check="numero" /> <span>Tem número?</span></label></li>
+            <li><label><input type="checkbox" data-check="frase" /> <span>Cabe em uma frase?</span></label></li>
+          </ul>
+        </div>
+        <div class="check-group">
+          <h3>A prova</h3>
+          <ul class="checks">
+            <li><label><input type="checkbox" data-check="comando" /> <span>Tem comando que diz passou/falhou?</span></label></li>
+            <li><label><input type="checkbox" data-check="ci" /> <span>Roda no CI e na máquina do Bot?</span></label></li>
+            <li><label><input type="checkbox" data-check="saida" /> <span>Saída vai no PR?</span></label></li>
+            <li><label><input type="checkbox" data-check="falha" /> <span>Está dito o que fazer quando falha?</span></label></li>
+            <li><label><input type="checkbox" data-check="versionado" /> <span>Está versionado?</span></label></li>
+          </ul>
+        </div>
+        <div class="check-group">
+          <h3>Quando ele age</h3>
+          <ul class="checks">
+            <li><label><input type="checkbox" data-check="horario" /> <span>Tem horário (com fuso)?</span></label></li>
+            <li><label><input type="checkbox" data-check="gatilho" /> <span>Tem gatilho de evento?</span></label></li>
+            <li><label><input type="checkbox" data-check="freio" /> <span>Tem freio (rate limit, máximo de tentativas)?</span></label></li>
+          </ul>
+        </div>
+        <div class="check-group">
+          <h3>Memória e regras</h3>
+          <ul class="checks">
+            <li><label><input type="checkbox" data-check="regras" /> <span>Regras nas instruções ou na memória?</span></label></li>
+            <li><label><input type="checkbox" data-check="memory" /> <span>Conferiu na página Memory?</span></label></li>
+            <li><label><input type="checkbox" data-check="segredo" /> <span>Nenhum segredo na memória?</span></label></li>
+          </ul>
+        </div>
+        <div class="check-group">
+          <h3>Controle humano</h3>
+          <ul class="checks">
+            <li><label><input type="checkbox" data-check="needs" /> <span>Está claro o que vai pro Needs you?</span></label></li>
+            <li><label><input type="checkbox" data-check="revisao" /> <span>Mudança arriscada sempre pede revisão?</span></label></li>
+            <li><label><input type="checkbox" data-check="acesso" /> <span>Só quem deve tem acesso?</span></label></li>
+          </ul>
+        </div>
+        <div class="check-group">
+          <h3>Limites</h3>
+          <ul class="checks">
+            <li><label><input type="checkbox" data-check="minimo" /> <span>Acesso mínimo?</span></label></li>
+            <li><label><input type="checkbox" data-check="teto" /> <span>Teto de gasto (se o plano permitir)?</span></label></li>
+            <li><label><input type="checkbox" data-check="cadeia" /> <span>Sabe quem passa a ver o quê quando um Bot fala com outro?</span></label></li>
+          </ul>
+        </div>
+        <div class="check-group">
+          <h3>Teste de mesa</h3>
+          <ul class="checks">
+            <li><label><input type="checkbox" data-check="simulou" /> <span>Simulou uma falha e o Bot detectou, provou e só te chamou pra decidir?</span></label></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="links" aria-labelledby="titulo-links">
+        <h2 id="titulo-links">Links úteis</h2>
+        <p class="note">Todos oficiais, conferidos em 27/11/2026.</p>
+        <ul class="links">
+          <li><a href="https://docs.devin.ai/work-with-devin/bots"><strong>Devin Bots (doc)</strong><span>https://docs.devin.ai/work-with-devin/bots</span></a></li>
+          <li><a href="https://devin.ai/blog/introducing-devin-bots"><strong>Anúncio Introducing Devin Bots</strong><span>https://devin.ai/blog/introducing-devin-bots</span></a></li>
+          <li><a href="https://devin.ai/bots/templates"><strong>Templates de Bot</strong><span>https://devin.ai/bots/templates</span></a></li>
+          <li><a href="https://docs.devin.ai/work-with-devin/bots/access-and-security"><strong>Acesso e segurança dos Bots</strong><span>https://docs.devin.ai/work-with-devin/bots/access-and-security</span></a></li>
+          <li><a href="https://docs.devin.ai/work-with-devin/bots/slack"><strong>Bot no Slack</strong><span>https://docs.devin.ai/work-with-devin/bots/slack</span></a></li>
+          <li><a href="https://docs.devin.ai/work-with-devin/bots/usage-limits"><strong>Limites de uso dos Bots</strong><span>https://docs.devin.ai/work-with-devin/bots/usage-limits</span></a></li>
+          <li><a href="https://docs.devin.ai/product-guides/automations"><strong>Automations</strong><span>https://docs.devin.ai/product-guides/automations</span></a></li>
+          <li><a href="https://docs.devin.ai/product-guides/memory"><strong>Memory e Dreaming</strong><span>https://docs.devin.ai/product-guides/memory</span></a></li>
+          <li><a href="https://docs.devin.ai/product-guides/skills"><strong>Skills</strong><span>https://docs.devin.ai/product-guides/skills</span></a></li>
+          <li><a href="https://docs.devin.ai/work-with-devin/devin-review"><strong>Devin Review</strong><span>https://docs.devin.ai/work-with-devin/devin-review</span></a></li>
+          <li><a href="https://devin.ai/pricing"><strong>Planos</strong><span>https://devin.ai/pricing</span></a></li>
+          <li><a href="https://outcomeengineering.systems"><strong>Princípios de Outcome Engineering (Nader Dabit)</strong><span>https://outcomeengineering.systems</span></a></li>
+          <li><a href="https://luma.com/12gt4jis"><strong>Página do evento</strong><span>https://luma.com/12gt4jis</span></a></li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <img class="lockup logo-on-light" src="assets/logos/lockup-on-light.svg" alt="Devin" />
+        <img class="lockup logo-on-dark" src="assets/logos/lockup-on-dark.svg" alt="Devin" />
+        <p class="footnote">
+          Material do workshop De Objetivos a Resultados com Devin Bots · Devin Meetup Rio · 28/11/2026. Projeto Padaria Arpoador é fictício. Recursos marcados como "a confirmar" ainda não foram conferidos na documentação oficial.
+        </p>
+      </div>
+    </footer>
+    <script src="js/guia.js"></script>
+  </body>
+</html>
